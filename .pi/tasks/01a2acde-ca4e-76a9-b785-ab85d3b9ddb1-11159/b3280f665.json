@@ -1,0 +1,28 @@
+{
+  "id": "b3280f665",
+  "name": "Capture five player states",
+  "command": "cd macos/app/Sources/PadLinkApp; and swiftc -swift-version 6 /tmp/PadLinkFixtures.swift PadLink{ShareView,ShareBackend,ShareDiagnostics,ShareModel,Controller,ConnectionOptions,ControllerArtwork,LocalAddress}.swift -o /tmp/PadLinkFixtures; and for mode in empty initial ready waiting connected; swift /tmp/padlink-shot.swift /tmp/PadLinkFixtures /tmp/padlink-$mode.png $mode; end",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a2acde-ca4e-76a9-b785-ab85d3b9ddb1-11159/b3280f665.output",
+  "cwd": "/Users/federicovitale/Developer/projects/padlink",
+  "startTime": 1798198087015,
+  "endTime": 1798198094856,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 20716,
+  "bytesWritten": 0,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 65,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/opt/homebrew/bin/fish",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "user-non-posix"
+  }
+}

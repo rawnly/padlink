@@ -165,5 +165,8 @@ final class PadLinkShareModelTests: XCTestCase {
         }
         XCTAssertTrue(stopped)
         XCTAssertFalse(model.isSessionActive)
+        XCTAssertNil(model.selectedControllerID)
+        XCTAssertTrue(model.controllers.isEmpty)
+        XCTAssertFalse(model.canStart)
     }
 }

@@ -31,7 +31,8 @@ let package = Package(
         .executableTarget(
             name: "PadLinkApp",
             dependencies: ["PadLinkShareAccessory"],
-            path: "Sources/PadLinkApp"
+            path: "Sources/PadLinkApp",
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "PadLinkAppTests",

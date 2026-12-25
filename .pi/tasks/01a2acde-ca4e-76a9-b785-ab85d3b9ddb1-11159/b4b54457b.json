@@ -1,0 +1,28 @@
+{
+  "id": "b4b54457b",
+  "name": "Benchmark split layout baseline",
+  "command": "swift macos/app/benchmark-launch.swift /tmp/padlink-control.ZuroBC/ui-build/release/PadLinkApp",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a2acde-ca4e-76a9-b785-ab85d3b9ddb1-11159/b4b54457b.output",
+  "cwd": "/Users/federicovitale/Developer/projects/padlink",
+  "startTime": 1798197972847,
+  "endTime": 1798197980615,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 18787,
+  "bytesWritten": 403,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 65,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/opt/homebrew/bin/fish",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "user-non-posix"
+  }
+}

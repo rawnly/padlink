@@ -1,0 +1,29 @@
+{
+  "id": "b0434aa06",
+  "name": "Check native fixture layout",
+  "command": "cd macos/app/Sources/PadLinkApp; and swiftc -swift-version 6 /tmp/PadLinkFixtures.swift PadLink{ShareView,ShareBackend,ShareDiagnostics,ShareModel,Controller,ConnectionOptions,ControllerArtwork,LocalAddress}.swift -o /tmp/PadLinkFixtures; and for mode in ready empty initial waiting connected; swift /tmp/padlink-shot.swift /tmp/PadLinkFixtures /tmp/padlink-$mode.png $mode; end; ls /tmp/padlink-ready.png",
+  "status": "failed",
+  "outputPath": ".pi/tasks/01a2acde-ca4e-76a9-b785-ab85d3b9ddb1-11159/b0434aa06.output",
+  "cwd": "/Users/federicovitale/Developer/projects/padlink",
+  "startTime": 1798198178618,
+  "endTime": 1798198186860,
+  "exitCode": 2,
+  "signal": null,
+  "pid": 21029,
+  "bytesWritten": 390,
+  "isAgent": false,
+  "surviveReload": false,
+  "error": "Exited with code 2",
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 50,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/opt/homebrew/bin/fish",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "user-non-posix"
+  }
+}

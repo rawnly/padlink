@@ -11,7 +11,7 @@ struct PadLinkApp: App {
     }
 
     var body: some Scene {
-        Window("PadLink Share", id: "padlink-share") {
+        Window("PadLink", id: "padlink-controller") {
             PadLinkShareView(model: model)
                 .task {
                     await model.refreshDevices()
@@ -24,7 +24,7 @@ struct PadLinkApp: App {
                     model.shutdown()
                 }
         }
-        .defaultSize(width: 580, height: 760)
+        .defaultSize(width: 420, height: 470)
         .windowResizability(.contentMinSize)
         .commands {
             CommandGroup(replacing: .newItem) {}

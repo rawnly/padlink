@@ -1,0 +1,19 @@
+test_accessory_embeds_validated_profile_and_bundle_id_override (__main__.PackageTests.test_accessory_embeds_validated_profile_and_bundle_id_override) ... ok
+test_accessory_entitlements_file_matches_release_contract (__main__.PackageTests.test_accessory_entitlements_file_matches_release_contract) ... ok
+test_accessory_missing_inputs_fail_without_creating_output (__main__.PackageTests.test_accessory_missing_inputs_fail_without_creating_output) ... ok
+test_accessory_profile_validation_rejects_mismatches (__main__.PackageTests.test_accessory_profile_validation_rejects_mismatches) ... ok
+test_accessory_requires_identity_and_profile_or_no_sign (__main__.PackageTests.test_accessory_requires_identity_and_profile_or_no_sign) ... ok
+test_accessory_swiftpm_app_source_build_packages_only_app (__main__.PackageTests.test_accessory_swiftpm_app_source_build_packages_only_app) ... ok
+test_accessory_unsigned_bundle_layout_has_no_share_or_libusb (__main__.PackageTests.test_accessory_unsigned_bundle_layout_has_no_share_or_libusb) ... ok
+test_adhoc_signature_covers_bundle_and_nested_code (__main__.PackageTests.test_adhoc_signature_covers_bundle_and_nested_code) ... ok
+test_bundle_layout_info_plist_and_run (__main__.PackageTests.test_bundle_layout_info_plist_and_run) ... ok
+test_default_mode_rejects_accessory_only_options (__main__.PackageTests.test_default_mode_rejects_accessory_only_options) ... ok
+test_libusb_is_hermetic_and_license_is_bundled (__main__.PackageTests.test_libusb_is_hermetic_and_license_is_bundled) ... ok
+test_missing_inputs_fail_without_creating_output (__main__.PackageTests.test_missing_inputs_fail_without_creating_output) ... ok
+test_swiftpm_app_source_build_leaves_source_untouched (__main__.PackageTests.test_swiftpm_app_source_build_leaves_source_untouched) ... ok
+test_unsigned_mode_leaves_bundle_unsigned_for_inspection (__main__.PackageTests.test_unsigned_mode_leaves_bundle_unsigned_for_inspection) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 12.848s
+
+OK

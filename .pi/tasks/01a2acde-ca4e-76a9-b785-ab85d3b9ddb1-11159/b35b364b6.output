@@ -1,0 +1,164 @@
+First launch (not necessarily cold): 303.5 ms
+Repeated launches (ms): 128.9, 119.0, 117.3, 118.1, 114.7, 120.1, 113.9, 131.6, 117.3, 117.4, 121.0, 116.6, 120.3, 119.0, 160.4, 160.8, 152.4, 118.7, 120.8, 128.5
+Median 119.6 ms, p95 160.4 ms
+Building for debugging...
+[Planning deferred tasks]
+[45 / 84] PadLinkShareCore
+[51 / 93] PadLinkShareCore
+[55 / 97]
+[59 / 97]
+[1m/Users/federicovitale/Developer/projects/padlink/macos/app/Sources/PadLinkShareEngine/Core/src/usb_mock.c:132:39: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'const size_t' (aka 'const unsigned long') to 'uint32_t' (aka 'unsigned int') [-Wshorten-64-to-32][0m
+  132 |             uint32_t count = request->out_length;[0m
+      | [0;1;32m                     ~~~~~   ~~~~~~~~~^~~~~~~~~~
+[0m[1m/Users/federicovitale/Developer/projects/padlink/macos/app/Sources/PadLinkShareEngine/Core/src/usb_mock.c:163:35: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'const size_t' (aka 'const unsigned long') to 'uint32_t' (aka 'unsigned int') [-Wshorten-64-to-32][0m
+  163 |         uint32_t count = request->out_length;[0m
+      | [0;1;32m                 ~~~~~   ~~~~~~~~~^~~~~~~~~~
+[0m2 warnings generated.
+[69 / 131]
+[83 / 218]
+[90 / 218]
+[98 / 218]
+[101 / 218]
+[109 / 218]
+[120 / 218]
+[124 / 218]
+[126 / 218]
+[134 / 218]
+[137 / 218]
+[140 / 218]
+[143 / 218]
+[144 / 218]
+[157 / 218]
+[162 / 218] PadLinkShareAccessory
+[167 / 218]
+[169 / 218]
+[185 / 218] PadLinkApp
+[189 / 218] PadLinkApp
+[199 / 218] PadLinkApp
+[199 / 218] PadLinkApp-product
+[203 / 218] PadLinkApp-product
+[208 / 219] PadLinkAppTests-product
+[213 / 235]
+[214 / 235]
+[224 / 235] PadLinkAppTests-product
+[229 / 235] PadLinkAppTests-product
+/Users/federicovitale/Developer/projects/padlink/macos/app/Tests/PadLinkAppTests/PadLinkAccessoryBusidTests.swift:17:30: [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m15 |[0;0m             status = padlink_accessory_busid_from_serial(vendorID, productID, nil, &out)
+ [0;36m16 |[0;0m         }
+ [0;36m17 |[0;0m         return status == 0 ? String(cString: out) : nil
+    [0;36m|[0;0m                              `- [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m18 |[0;0m     }
+ [0;36m19 |[0;0m 
+
+/Users/federicovitale/Developer/projects/padlink/macos/app/Tests/PadLinkAppTests/PadLinkAccessoryBusidTests.swift:54:52: [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m52 |[0;0m             )
+ [0;36m53 |[0;0m         }
+ [0;36m54 |[0;0m         XCTAssertEqual(status, 0, "parse failed: \(String(cString: error))")
+    [0;36m|[0;0m                                                    `- [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m55 |[0;0m         return snapshot
+ [0;36m56 |[0;0m     }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[231 / 235] PadLinkAppTests-product
+Build complete! (9,55 secs)
+Test Suite 'All tests' started at 2026-12-25 12:07:56.369.
+Test Suite 'PadLinkAppTests.xctest' started at 2026-12-25 12:07:56.371.
+Test Suite 'PadLinkAccessoryBackendTests' started at 2026-12-25 12:07:56.371.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testAccessoryClaimFailureShowsActionableHelpWhileListenerStaysUp]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testAccessoryClaimFailureShowsActionableHelpWhileListenerStaysUp]' passed (0.077 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testAccessoryStartFailureIsReportedWithoutStartingListener]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testAccessoryStartFailureIsReportedWithoutStartingListener]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testClaimedDeviceShowsAttachedPeerAndReleaseClearsIt]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testClaimedDeviceShowsAttachedPeerAndReleaseClearsIt]' passed (0.070 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testListMapsAccessoryDevicesToExplicitControllers]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testListMapsAccessoryDevicesToExplicitControllers]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testModelShowsAccessoryGuidanceWhenNoControllerIsAssigned]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testModelShowsAccessoryGuidanceWhenNoControllerIsAssigned]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testModelShowsRegistrationErrorFromAccessoryBackend]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testModelShowsRegistrationErrorFromAccessoryBackend]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testRegistrationFailureIsActionable]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testRegistrationFailureIsActionable]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testStartRequiresRegistryIDAndStreamsLogsAndExit]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBackendTests testStartRequiresRegistryIDAndStreamsLogsAndExit]' passed (0.000 seconds).
+Test Suite 'PadLinkAccessoryBackendTests' passed at 2026-12-25 12:07:56.520.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.148 (0.149) seconds
+Test Suite 'PadLinkAccessoryBusidTests' started at 2026-12-25 12:07:56.520.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testSnapshotParseFallsBackToRegistryBusidWithoutSerial]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testSnapshotParseFallsBackToRegistryBusidWithoutSerial]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testSnapshotParseYieldsSameBusidForSameSerialAcrossReenumerations]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testSnapshotParseYieldsSameBusidForSameSerialAcrossReenumerations]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testStableBusidBoundsLongSerialToTailAndFitsBusidSize]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testStableBusidBoundsLongSerialToTailAndFitsBusidSize]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testStableBusidFormatsVidPidAndSerialTail]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testStableBusidFormatsVidPidAndSerialTail]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testStableBusidIsDeterministicForSameSerial]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testStableBusidIsDeterministicForSameSerial]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testStableBusidRejectsMissingOrBlankSerial]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testStableBusidRejectsMissingOrBlankSerial]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testStableBusidSanitizesDisallowedSerialBytes]' started.
+Test Case '-[PadLinkAppTests.PadLinkAccessoryBusidTests testStableBusidSanitizesDisallowedSerialBytes]' passed (0.000 seconds).
+Test Suite 'PadLinkAccessoryBusidTests' passed at 2026-12-25 12:07:56.521.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PadLinkControllerListTests' started at 2026-12-25 12:07:56.521.
+Test Case '-[PadLinkAppTests.PadLinkControllerListTests testIgnoresNoDeviceTextMalformedLinesAndUnexpectedUsbIds]' started.
+Test Case '-[PadLinkAppTests.PadLinkControllerListTests testIgnoresNoDeviceTextMalformedLinesAndUnexpectedUsbIds]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkControllerListTests testParsesCurrentListOutputForWiredReceiverAndPuck]' started.
+Test Case '-[PadLinkAppTests.PadLinkControllerListTests testParsesCurrentListOutputForWiredReceiverAndPuck]' passed (0.000 seconds).
+Test Suite 'PadLinkControllerListTests' passed at 2026-12-25 12:07:56.522.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'PadLinkLocalAddressTests' started at 2026-12-25 12:07:56.522.
+Test Case '-[PadLinkAppTests.PadLinkLocalAddressTests testEligibleAddressesKeepAllowedScopesAndRejectWildcardPublicDownAndMalformed]' started.
+Test Case '-[PadLinkAppTests.PadLinkLocalAddressTests testEligibleAddressesKeepAllowedScopesAndRejectWildcardPublicDownAndMalformed]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkLocalAddressTests testScopeRejectsWildcardPublicMulticastAndNonIPv4]' started.
+Test Case '-[PadLinkAppTests.PadLinkLocalAddressTests testScopeRejectsWildcardPublicMulticastAndNonIPv4]' passed (0.000 seconds).
+Test Suite 'PadLinkLocalAddressTests' passed at 2026-12-25 12:07:56.522.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'PadLinkShareDiagnosticsTests' started at 2026-12-25 12:07:56.522.
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testAccessoryBackendListeningLineAndStopReasonParse]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testAccessoryBackendListeningLineAndStopReasonParse]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testAccessoryPermissionHelpMatchesAccessoryErrors]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testAccessoryPermissionHelpMatchesAccessoryErrors]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testAccessorySuccessLinesDoNotShowPermissionWarning]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testAccessorySuccessLinesDoNotShowPermissionWarning]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testListeningEndpointComesFromCurrentHelperLine]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testListeningEndpointComesFromCurrentHelperLine]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testPermissionHelpMatchesLibusbAccessAndClaimErrors]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testPermissionHelpMatchesLibusbAccessAndClaimErrors]' passed (0.000 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testStopReasonAndFirstErrorDoNotTreatPermissionAsGenericFailure]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareDiagnosticsTests testStopReasonAndFirstErrorDoNotTreatPermissionAsGenericFailure]' passed (0.000 seconds).
+Test Suite 'PadLinkShareDiagnosticsTests' passed at 2026-12-25 12:07:56.523.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'PadLinkShareModelTests' started at 2026-12-25 12:07:56.523.
+Test Case '-[PadLinkAppTests.PadLinkShareModelTests testListFailureShowsErrorAndClearsSelection]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareModelTests testListFailureShowsErrorAndClearsSelection]' passed (0.189 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareModelTests testPermissionFailureShowsActionableHelpWhileListenerStaysUp]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareModelTests testPermissionFailureShowsActionableHelpWhileListenerStaysUp]' passed (0.284 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareModelTests testRequiresExplicitControllerAndAddressSelectionBeforeStart]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareModelTests testRequiresExplicitControllerAndAddressSelectionBeforeStart]' passed (0.190 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareModelTests testStartStopUsesBundledContractAndReportsListeningThenStopped]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareModelTests testStartStopUsesBundledContractAndReportsListeningThenStopped]' passed (0.224 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareModelTests testUnpluggedStopReasonIsShownAsStoppedNotAttached]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareModelTests testUnpluggedStopReasonIsShownAsStoppedNotAttached]' passed (0.212 seconds).
+Test Suite 'PadLinkShareModelTests' passed at 2026-12-25 12:07:57.624.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 1.099 (1.101) seconds
+Test Suite 'PadLinkShareProcessTests' started at 2026-12-25 12:07:57.624.
+Test Case '-[PadLinkAppTests.PadLinkShareProcessTests testBundledHelperURLIsSiblingInContentsMacOS]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareProcessTests testBundledHelperURLIsSiblingInContentsMacOS]' passed (0.001 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareProcessTests testListParsesFakeHelperOutput]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareProcessTests testListParsesFakeHelperOutput]' passed (0.086 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareProcessTests testListSurfacesHelperFailure]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareProcessTests testListSurfacesHelperFailure]' passed (0.141 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareProcessTests testMissingBundledHelperDoesNotFallBackAndReportsExpectedPath]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareProcessTests testMissingBundledHelperDoesNotFallBackAndReportsExpectedPath]' passed (0.002 seconds).
+Test Case '-[PadLinkAppTests.PadLinkShareProcessTests testShareStreamsLaunchArgumentsAndStandardOutput]' started.
+Test Case '-[PadLinkAppTests.PadLinkShareProcessTests testShareStreamsLaunchArgumentsAndStandardOutput]' passed (0.202 seconds).
+Test Suite 'PadLinkShareProcessTests' passed at 2026-12-25 12:07:58.058.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.432 (0.434) seconds
+Test Suite 'PadLinkAppTests.xctest' passed at 2026-12-25 12:07:58.058.
+	 Executed 35 tests, with 0 failures (0 unexpected) in 1.682 (1.687) seconds
+Test Suite 'All tests' passed at 2026-12-25 12:07:58.058.
+	 Executed 35 tests, with 0 failures (0 unexpected) in 1.682 (1.689) seconds
+􀟈  Test run started.
+􀄵  Testing Library Version: 2403
+􀄵  Target Platform: arm64e-apple-macos14.0
+􁁛  Test run with 0 tests in 0 suites passed after 0.001 seconds.

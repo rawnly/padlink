@@ -18,7 +18,7 @@ struct PadLinkDiagnosticLine: Identifiable, Equatable {
 @MainActor
 final class PadLinkShareModel: ObservableObject {
     enum Phase: Equatable {
-        case idle(note: String)
+        case idle(note: String?)
         case starting
         case listening(endpoint: String)
         case stopping
@@ -29,7 +29,7 @@ final class PadLinkShareModel: ObservableObject {
     @Published var selectedControllerID: String?
     @Published private(set) var addresses: [PadLinkLocalAddress] = []
     @Published var selectedAddressID: String?
-    @Published private(set) var phase: Phase = .idle(note: "Nothing is being shared.")
+    @Published private(set) var phase: Phase = .idle(note: nil)
     @Published private(set) var diagnostics: [PadLinkDiagnosticLine] = []
     @Published private(set) var permissionMessage: String?
     @Published private(set) var isRefreshingControllers = false
@@ -80,7 +80,7 @@ final class PadLinkShareModel: ObservableObject {
     var canRefreshAddresses: Bool { canChangeSelection }
 
     var canStart: Bool {
-        canChangeSelection && selectedController != nil && selectedAddress != nil
+        canRefreshDevices && selectedController != nil && selectedAddress != nil
     }
 
     var canStop: Bool { isSessionActive }
@@ -176,6 +176,7 @@ final class PadLinkShareModel: ObservableObject {
             )
             if let peer = PadLinkShareDiagnostics.attachedPeer(in: line) {
                 attachedPeer = peer
+                permissionMessage = nil
             }
             if line.contains("released device") || line.contains("accessory close=ok") {
                 attachedPeer = nil
@@ -211,6 +212,8 @@ final class PadLinkShareModel: ObservableObject {
             if let reason = lastStopReason {
                 switch reason {
                 case "device unplugged":
+                    controllers.removeAll { $0.id == selectedControllerID }
+                    selectedControllerID = nil
                     phase = .idle(note: "Sharing stopped because the controller was unplugged.")
                 case "signal":
                     phase = .idle(note: "Sharing stopped after the helper received a signal.")

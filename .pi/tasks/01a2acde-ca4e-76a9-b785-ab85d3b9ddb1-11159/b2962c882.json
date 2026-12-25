@@ -1,0 +1,28 @@
+{
+  "id": "b2962c882",
+  "name": "Measure original window launch",
+  "command": "cd macos/app; and cp .build/release/PadLinkApp /tmp/PadLinkApp-baseline; and swift benchmark-launch.swift .build/release/PadLinkApp",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a2acde-ca4e-76a9-b785-ab85d3b9ddb1-11159/b2962c882.output",
+  "cwd": "/Users/federicovitale/Developer/projects/padlink",
+  "startTime": 1798196743478,
+  "endTime": 1798196749051,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 13419,
+  "bytesWritten": 239,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 65,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/opt/homebrew/bin/fish",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "user-non-posix"
+  }
+}

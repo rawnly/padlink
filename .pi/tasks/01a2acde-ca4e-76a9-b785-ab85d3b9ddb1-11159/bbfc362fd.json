@@ -1,0 +1,29 @@
+{
+  "id": "bbfc362fd",
+  "name": "Render fixture windows",
+  "command": "cd macos/app/Sources/PadLinkApp; and swiftc -swift-version 6 /tmp/PadLinkFixtures.swift PadLink{ShareView,ShareBackend,ShareDiagnostics,ShareModel,Controller,ConnectionOptions,ControllerArtwork,LocalAddress}.swift -o /tmp/PadLinkFixtures; and for mode in ready empty initial waiting connected; swift /tmp/padlink-shot.swift /tmp/PadLinkFixtures /tmp/padlink-$mode.png $mode; or exit 1; end; ls /tmp/padlink-ready.png",
+  "status": "failed",
+  "outputPath": ".pi/tasks/01a2acde-ca4e-76a9-b785-ab85d3b9ddb1-11159/bbfc362fd.output",
+  "cwd": "/Users/federicovitale/Developer/projects/padlink",
+  "startTime": 1798198145680,
+  "endTime": 1798198153735,
+  "exitCode": 2,
+  "signal": null,
+  "pid": 20922,
+  "bytesWritten": 65,
+  "isAgent": false,
+  "surviveReload": false,
+  "error": "Exited with code 2",
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 50,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/opt/homebrew/bin/fish",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "user-non-posix"
+  }
+}

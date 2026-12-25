@@ -1,0 +1,28 @@
+{
+  "id": "b6357a95b",
+  "name": "Verify release window and timings",
+  "command": "cd macos/app; and swift build -c release; and swift benchmark-launch.swift .build/release/PadLinkApp; and swift /tmp/padlink-shot.swift .build/release/PadLinkApp /tmp/padlink-final.png",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a2acde-ca4e-76a9-b785-ab85d3b9ddb1-11159/b6357a95b.output",
+  "cwd": "/Users/federicovitale/Developer/projects/padlink",
+  "startTime": 1798196874599,
+  "endTime": 1798196888989,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 14394,
+  "bytesWritten": 1575,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 100,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/opt/homebrew/bin/fish",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "user-non-posix"
+  }
+}

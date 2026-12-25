@@ -398,6 +398,9 @@ class PackageTests(unittest.TestCase):
         self.assertTrue((app / "Contents/Info.plist").is_file())
         self.assertTrue((app / APP_REL).is_file())
         self.assertTrue((app / APP_REL).stat().st_mode & stat.S_IXUSR)
+        resources = app / "Contents/Resources"
+        self.assertTrue((resources / "SteamController.png").is_file())
+        self.assertIn("Valve Corporation", (resources / "SteamController-LICENSE.txt").read_text())
         for absent in (
             app / SHARE_REL,
             app / DYLIB_REL,

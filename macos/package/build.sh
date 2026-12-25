@@ -333,6 +333,9 @@ libusb 1.0 build under the LGPL-2.1 relinking terms.
 EOF
 fi
 
+mkdir -p "$STAGING/Contents/Resources"
+cp "$ROOT/macos/app/Sources/PadLinkApp/Resources/"SteamController{.png,-LICENSE.txt} "$STAGING/Contents/Resources/"
+
 # --- Hermetic relocations and checks -------------------------------------
 
 check_macho_deps() {

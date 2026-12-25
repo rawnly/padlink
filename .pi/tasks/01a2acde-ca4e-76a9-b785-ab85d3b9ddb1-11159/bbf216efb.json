@@ -1,0 +1,28 @@
+{
+  "id": "bbf216efb",
+  "name": "Check packaged artwork and license",
+  "command": "python3 macos/package/tests/test_package.py -v",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a2acde-ca4e-76a9-b785-ab85d3b9ddb1-11159/bbf216efb.output",
+  "cwd": "/Users/federicovitale/Developer/projects/padlink",
+  "startTime": 1798198466235,
+  "endTime": 1798198479313,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 23025,
+  "bytesWritten": 2040,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 150,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/opt/homebrew/bin/fish",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "user-non-posix"
+  }
+}

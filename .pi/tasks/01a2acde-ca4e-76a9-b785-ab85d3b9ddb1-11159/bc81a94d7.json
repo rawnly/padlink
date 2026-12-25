@@ -1,0 +1,28 @@
+{
+  "id": "bc81a94d7",
+  "name": "Capture Valve controller previews",
+  "command": "cd macos/app/Sources/PadLinkApp; and swiftc -swift-version 6 /tmp/PadLinkFixtures.swift /tmp/padlink-valve-build/out/Intermediates.noindex/PadLinkApp.build/Release/PadLinkApp-p.build/DerivedSources/resource_bundle_accessor.swift PadLink{ShareView,ShareBackend,ShareDiagnostics,ShareModel,Controller,ConnectionOptions,ControllerArtwork,LocalAddress}.swift -o /tmp/padlink-valve-build/release/Fixtures; and for mode in ready connected initial waiting empty; swift /tmp/padlink-shot.swift /tmp/padlink-valve-build/release/Fixtures /tmp/padlink-valve-$mode.png $mode; end",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a2acde-ca4e-76a9-b785-ab85d3b9ddb1-11159/bc81a94d7.output",
+  "cwd": "/Users/federicovitale/Developer/projects/padlink",
+  "startTime": 1798198488721,
+  "endTime": 1798198503644,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 25109,
+  "bytesWritten": 325,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 65,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/opt/homebrew/bin/fish",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "user-non-posix"
+  }
+}

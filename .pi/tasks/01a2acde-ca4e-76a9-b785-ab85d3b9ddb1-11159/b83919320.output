@@ -1,0 +1,9 @@
+Building for production...
+[2 / 5] PadLinkApp-product
+[3 / 6] PadLinkApp-product
+[5 / 6] PadLinkApp-product
+[6 / 6] PadLinkApp-product
+Build complete! (2,79 secs)
+First launch (not necessarily cold): 161.2 ms
+Repeated launches (ms): 158.3, 202.5, 201.5, 156.2, 162.6, 191.6, 183.2, 191.4, 187.0, 153.2, 156.0, 154.7, 157.0, 151.9, 155.8, 154.8, 158.8, 157.5, 158.3, 153.3
+Median 157.9 ms, p95 201.5 ms

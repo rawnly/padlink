@@ -1,0 +1,37 @@
+Building for production...
+[Planning deferred tasks]
+[24 / 49]
+[34 / 50] PadLinkShareCore
+[40 / 59]
+[50 / 63] PadLinkShareCore
+[1m/Users/federicovitale/Developer/projects/padlink/macos/app/Sources/PadLinkShareEngine/Core/src/usb_mock.c:132:39: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'const size_t' (aka 'const unsigned long') to 'uint32_t' (aka 'unsigned int') [-Wshorten-64-to-32][0m
+  132 |             uint32_t count = request->out_length;[0m
+      | [0;1;32m                     ~~~~~   ~~~~~~~~~^~~~~~~~~~
+[0m[1m/Users/federicovitale/Developer/projects/padlink/macos/app/Sources/PadLinkShareEngine/Core/src/usb_mock.c:163:35: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'const size_t' (aka 'const unsigned long') to 'uint32_t' (aka 'unsigned int') [-Wshorten-64-to-32][0m
+  163 |         uint32_t count = request->out_length;[0m
+      | [0;1;32m                 ~~~~~   ~~~~~~~~~^~~~~~~~~~
+[0m2 warnings generated.
+[51 / 63]
+[54 / 63] PadLinkShareAccessory
+[64 / 97]
+[69 / 97] PadLinkApp-product
+[86 / 165]
+[93 / 165]
+[104 / 165]
+[109 / 165]
+[111 / 165]
+[122 / 165] PadLinkShareAccessory
+[125 / 165]
+[128 / 165]
+[134 / 165]
+[137 / 165]
+[139 / 165]
+[140 / 165]
+[153 / 165]
+[154 / 165]
+[159 / 165]
+[161 / 165] PadLinkApp-product
+[163 / 165] PadLinkApp-product
+[164 / 165] PadLinkApp-product
+Build complete! (8,30 secs)
+/Users/federicovitale/Developer/projects/padlink/macos/app/.build/out/Products/Release

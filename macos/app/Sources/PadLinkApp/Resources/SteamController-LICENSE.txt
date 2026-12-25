@@ -1,0 +1,12 @@
+Steam Controller artwork
+
+Original CAD model © 2026 Valve Corporation
+https://gitlab.steamos.cloud/SteamHardware/SteamController
+sc_solid_stl_20260429.stl (Git blob d6b348a5bbdf77172bd228ab2d09d1cb685e4460)
+
+PadLink rendered the model as a transparent, shaded front view.
+Both the original model and SteamController.png are licensed under
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Valve does not sponsor or endorse PadLink. For commercial use, contact Valve.

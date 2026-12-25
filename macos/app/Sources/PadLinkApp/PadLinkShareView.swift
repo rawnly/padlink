@@ -1,490 +1,251 @@
-import AppKit
+import Security
 import SwiftUI
 
 struct PadLinkShareView: View {
     @ObservedObject var model: PadLinkShareModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var showsDetails = false
+
+    private var connections: PadLinkConnectionOptions { PadLinkConnectionOptions(model.addresses) }
+    private var connected: Bool { model.attachedPeer != nil && !model.isStopping }
+    private var needsDevice: Bool { model.controllers.isEmpty && !model.showsStopButton }
+
+    private static let hasUSBAccess: Bool = {
+        guard let task = SecTaskCreateFromSelf(nil) else { return false }
+        return SecTaskCopyValueForEntitlement(task, "com.apple.developer.accessory-access.usb" as CFString, nil) as? Bool == true
+    }()
+
+    private var missingAccess: Bool { model.controllerListError != nil && !Self.hasUSBAccess }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                header
-                deviceSection
-                addressSection
-                controlSection
-                if let permissionMessage = model.permissionMessage {
-                    permissionCard(permissionMessage)
-                }
-                diagnosticsSection
-            }
-            .padding(20)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .background(Color(nsColor: .windowBackgroundColor))
-        .frame(minWidth: 520, idealWidth: 560, minHeight: 560, idealHeight: 760)
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            model.refreshAddresses()
-            if model.canRefreshDevices {
-                Task { await model.refreshDevices() }
-            }
-        }
-    }
-
-    private var header: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "gamecontroller.fill")
-                .font(.system(size: 21, weight: .medium))
-                .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
-                .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-                .accessibilityHidden(true)
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text("PadLink Share")
-                    .font(.title2.weight(.semibold))
-                Text("Share a Steam Controller with a Windows PC over LAN or Tailscale.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
+        VStack(spacing: 14) {
             Spacer(minLength: 0)
-
-            Text("AccessoryAccess")
-                .font(.caption.weight(.medium))
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(.quaternary, in: Capsule())
-        }
-    }
-
-    private var deviceSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
-                Label("Controller", systemImage: "gamecontroller")
-                    .font(.headline)
-                Spacer()
-                if model.isRefreshingControllers {
-                    ProgressView()
-                        .controlSize(.small)
-                }
-                Button {
-                    Task { await model.refreshDevices() }
-                } label: {
-                    Label("Refresh", systemImage: "arrow.clockwise")
-                }
-                .buttonStyle(.borderless)
-                .disabled(!model.canRefreshDevices)
-            }
-
-            if let error = model.controllerListError {
-                Text(error)
-                    .font(.callout)
-                    .foregroundStyle(Color(nsColor: .systemRed))
-                    .fixedSize(horizontal: false, vertical: true)
-            } else if model.controllers.isEmpty {
-                Text(model.controllerGuidance ?? "No supported controller found. Connect a Steam Controller, Wireless Receiver, or Puck.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else {
-                VStack(spacing: 4) {
-                    ForEach(model.controllers) { controller in
-                        PadLinkChoiceRow(
-                            isSelected: model.selectedControllerID == controller.id,
-                            title: controller.displayName,
-                            subtitle: "\(controller.busID) · \(controller.usbID)",
-                            isEnabled: model.canChangeSelection
-                        ) {
-                            model.selectedControllerID = controller.id
-                        }
-                    }
-                }
-            }
-
-            Text("Assign the controller to PadLink from the menu bar Virtual Machine Accessories menu, then pick it explicitly here; PadLink never selects one automatically. Listing reads descriptors only and does not open or claim the controller.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padLinkCard()
-    }
-
-    private var addressSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
-                Label("Listen address", systemImage: "network")
-                    .font(.headline)
-                Spacer()
-                Button {
-                    model.refreshAddresses()
-                } label: {
-                    Label("Refresh", systemImage: "arrow.clockwise")
-                }
-                .buttonStyle(.borderless)
-                .disabled(!model.canRefreshAddresses)
-            }
-
-            if model.addresses.isEmpty {
-                Text("No eligible local IPv4 address found. Connect Wi-Fi, Ethernet, or Tailscale and refresh.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else {
-                VStack(spacing: 4) {
-                    ForEach(model.addresses) { address in
-                        PadLinkChoiceRow(
-                            isSelected: model.selectedAddressID == address.id,
-                            title: address.address,
-                            subtitle: address.detail,
-                            isEnabled: model.canChangeSelection
-                        ) {
-                            model.selectedAddressID = address.id
-                        }
-                    }
-                }
-            }
-
-            Text("Only IPv4 addresses assigned to this Mac in local network, Tailscale (100.64/10), link-local, or loopback ranges are listed. 0.0.0.0 is never allowed.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padLinkCard()
-    }
-
-    private var controlSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: statusSymbol)
-                    .font(.title3)
-                    .foregroundStyle(statusColor)
-                    .frame(width: 24)
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(statusTitle)
+            PadLinkControllerArtwork()
+                .frame(width: 180, height: 116)
+            VStack(spacing: 6) {
+                Text(title)
+                    .font(.system(size: 21, weight: .semibold))
+                if connected {
+                    Label("Connected to Windows", systemImage: "checkmark.circle.fill")
+                        .foregroundStyle(.green)
                         .font(.headline)
-                    Text(statusDetail)
-                        .font(.callout)
+                } else {
+                    Text(instruction)
                         .foregroundStyle(.secondary)
+                        .lineSpacing(2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
+            .multilineTextAlignment(.center)
+            .accessibilityElement(children: .combine)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: connected)
 
-            HStack(spacing: 10) {
-                if model.showsStopButton {
-                    Button(role: .destructive) {
-                        model.stopSharing()
-                    } label: {
-                        Label("Stop Sharing", systemImage: "stop.fill")
-                            .frame(minWidth: 124)
-                    }
+            Spacer(minLength: 0)
+            if !needsDevice {
+                selections
+            }
+            if !missingAccess {
+                primaryAction
+                    .controlSize(.extraLarge)
                     .buttonStyle(.borderedProminent)
-                    .tint(Color(nsColor: .systemRed))
-                    .controlSize(.large)
-                    .disabled(model.isStopping)
-                } else {
-                    Button {
-                        model.startSharing()
-                    } label: {
-                        Label("Start Sharing", systemImage: "play.fill")
-                            .frame(minWidth: 124)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .disabled(!model.canStart)
+            }
+            Button(showsError ? "View error details" : "Connection details") {
+                showsDetails = true
+            }
+            .buttonStyle(.link)
+            .keyboardShortcut("d", modifiers: [.command, .shift])
+            .popover(isPresented: $showsDetails, arrowEdge: .bottom) {
+                PadLinkDetails(model: model, refresh: refresh)
+            }
+        }
+        .padding(.horizontal, 28)
+        .padding(.vertical, 22)
+        .frame(minWidth: 380, idealWidth: 420, maxWidth: 520, minHeight: 440, idealHeight: 470)
+        .background(.regularMaterial)
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            refresh()
+        }
+    }
 
-                    if !model.canStart {
-                        Text(startHint)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
+    private func refresh() {
+        model.refreshAddresses()
+        if model.canRefreshDevices {
+            Task { await model.refreshDevices() }
+        }
+    }
+
+    private var selections: some View {
+        VStack(spacing: 10) {
+            if !model.showsStopButton {
+                row("Controller") {
+                    Picker("Controller", selection: $model.selectedControllerID) {
+                        Text("Choose a controller").tag(String?.none)
+                        ForEach(model.controllers) { device in
+                            Text(controllerName(device)).tag(Optional(device.id))
+                        }
                     }
                 }
-                Spacer(minLength: 0)
-            }
-
-            Text("Start opens the USB/IP listener. The selected controller is opened through AccessoryAccess only when a Windows PC attaches. This is not proof that Windows attached or that Steam recognized the controller.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padLinkCard()
-    }
-
-    private func permissionCard(_ message: String) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Image(systemName: "lock.fill")
-                .foregroundStyle(Color(nsColor: .systemOrange))
-                .padding(.top, 1)
-                .accessibilityHidden(true)
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Controller access needs attention")
-                    .font(.headline)
-                Text(message)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            Color(nsColor: .systemOrange).opacity(0.12),
-            in: RoundedRectangle(cornerRadius: 12, style: .continuous)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color(nsColor: .systemOrange).opacity(0.35), lineWidth: 1)
-        )
-        .accessibilityElement(children: .combine)
-    }
-
-    private var diagnosticsSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label("Diagnostics", systemImage: "terminal")
-                .font(.headline)
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text("Backend")
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
-                Text(model.backendDescription)
-                    .font(.caption.monospaced())
-                    .foregroundStyle(.secondary)
-                    .textSelection(.enabled)
-                    .lineLimit(2)
-                    .truncationMode(.middle)
-            }
-
-            if model.diagnostics.isEmpty {
-                Text("No backend output yet.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .padding(8)
-                    .frame(height: 120)
-                    .background(
-                        Color(nsColor: .textBackgroundColor),
-                        in: RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .strokeBorder(Color(nsColor: .separatorColor).opacity(0.55), lineWidth: 1)
-                    )
-            } else {
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        LazyVStack(alignment: .leading, spacing: 3) {
-                            ForEach(model.diagnostics) { line in
-                                diagnosticRow(line)
-                                    .id(line.id)
+                Divider()
+                row("Connection") {
+                    Picker("Connection", selection: $model.selectedAddressID) {
+                        Text("Choose a network").tag(String?.none)
+                        ForEach(connections.primary) { address in
+                            Text(connections.title(for: address)).tag(Optional(address.id))
+                        }
+                        if !connections.advanced.isEmpty {
+                            Section("Advanced") {
+                                ForEach(connections.advanced) { address in
+                                    Text(connections.title(for: address)).tag(Optional(address.id))
+                                }
                             }
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(8)
                     }
-                    .frame(height: 160)
-                    .background(
-                        Color(nsColor: .textBackgroundColor),
-                        in: RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .strokeBorder(Color(nsColor: .separatorColor).opacity(0.55), lineWidth: 1)
-                    )
-                    .onChange(of: model.diagnostics.last?.id) { _, lastID in
-                        if let lastID {
-                            proxy.scrollTo(lastID, anchor: .bottom)
-                        }
-                    }
+                    .disabled(model.addresses.isEmpty)
+                }
+            } else if let address = model.selectedAddress {
+                HStack {
+                    Text("Connection").foregroundStyle(.secondary)
+                    Spacer()
+                    Text(connections.title(for: address))
                 }
             }
         }
-        .padLinkCard()
+        .controlSize(.large)
+        .padding(14)
+        .background(.background.opacity(0.55), in: RoundedRectangle(cornerRadius: 14))
     }
 
-    private func diagnosticRow(_ line: PadLinkDiagnosticLine) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(diagnosticLabel(for: line.source))
-                .font(.caption2.monospaced().weight(.medium))
-                .foregroundStyle(diagnosticLabelColor(for: line.source))
-                .frame(width: 28, alignment: .leading)
-            Text(line.text)
-                .font(.caption.monospaced())
-                .foregroundStyle(
-                    line.source == .standardError ? Color(nsColor: .systemOrange) : Color.primary
-                )
-                .textSelection(.enabled)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
+    private func row<Content: View>(_ label: String, @ViewBuilder content: () -> Content) -> some View {
+        HStack {
+            Text(label).frame(width: 82, alignment: .leading).accessibilityHidden(true)
+            content().labelsHidden().frame(maxWidth: .infinity)
         }
     }
 
-    private func diagnosticLabel(for source: PadLinkDiagnosticLine.Source) -> String {
-        switch source {
-        case .command:
-            "$"
-        case .standardOutput:
-            "out"
-        case .standardError:
-            "err"
-        case .app:
-            "app"
+    private func controllerName(_ device: PadLinkController) -> String {
+        let sameKind = model.controllers.filter { $0.kind == device.kind }
+        return sameKind.count > 1 ? "\(device.displayName) · \(device.busID)" : device.displayName
+    }
+
+    @ViewBuilder private var primaryAction: some View {
+        if model.showsStopButton {
+            Button(role: .destructive, action: model.stopSharing) {
+                Text(model.isStopping ? "Stopping…" : "Stop Sharing").frame(maxWidth: .infinity)
+            }
+            .tint(.red)
+            .disabled(model.isStopping)
+        } else if needsDevice || model.addresses.isEmpty {
+            Button(action: refresh) {
+                Text(model.isRefreshingControllers ? "Checking…" : "Check Again").frame(maxWidth: .infinity)
+            }
+            .disabled(!model.canRefreshDevices)
+        } else {
+            Button(action: model.startSharing) {
+                Text("Start Sharing").frame(maxWidth: .infinity)
+            }
+            .disabled(!model.canStart)
         }
     }
 
-    private func diagnosticLabelColor(for source: PadLinkDiagnosticLine.Source) -> Color {
-        switch source {
-        case .command:
-            .accentColor
-        case .standardOutput, .app:
-            Color(nsColor: .secondaryLabelColor)
-        case .standardError:
-            Color(nsColor: .systemOrange)
-        }
+    private var showsError: Bool {
+        if case .failed = model.phase { return true }
+        return model.controllerListError != nil || model.permissionMessage != nil
     }
 
-    private var statusSymbol: String {
+    private var title: String {
+        if needsDevice {
+            if model.isRefreshingControllers { return "Looking for a controller…" }
+            if missingAccess { return "This build can’t use USB" }
+            if model.controllerListError != nil { return "Controller access unavailable" }
+            return "Connect your controller"
+        }
+        if case .failed = model.phase { return "Sharing failed" }
+        return model.selectedController?.displayName ?? "Share a controller"
+    }
+
+    private var instruction: String {
         switch model.phase {
-        case .idle:
-            "circle.dashed"
-        case .starting:
-            "hourglass"
+        case .starting: return "Getting your controller ready…"
+        case .stopping: return "Returning the controller to this Mac…"
         case .listening:
-            "antenna.radiowaves.left.and.right"
-        case .stopping:
-            "hourglass"
-        case .failed:
-            "exclamationmark.triangle.fill"
-        }
-    }
-
-    private var statusColor: Color {
-        switch model.phase {
-        case .idle:
-            Color(nsColor: .secondaryLabelColor)
-        case .starting, .stopping:
-            Color(nsColor: .systemOrange)
-        case .listening:
-            Color(nsColor: .systemGreen)
-        case .failed:
-            Color(nsColor: .systemRed)
-        }
-    }
-
-    private var statusTitle: String {
-        switch model.phase {
+            if model.permissionMessage != nil {
+                return "Stop sharing, close other apps using the controller and assign it to PadLink again."
+            }
+            if model.selectedAddress?.scope == .loopback { return "Only apps on this Mac can connect." }
+            return "Waiting for your PC. Open PadLink on Windows and select this Mac."
         case .idle, .failed:
-            "Not sharing"
-        case .starting:
-            "Starting in-app share…"
-        case .listening(let endpoint):
-            if let peer = model.attachedPeer {
-                "Sharing with \(peer)"
-            } else {
-                "Listening on \(endpoint)"
+            if needsDevice {
+                if model.isRefreshingControllers { return "Checking this Mac for a Steam Controller." }
+                if missingAccess {
+                    return "Open the signed version of PadLink with USB access. Reconnecting your controller won’t fix this build."
+                }
+                if model.controllerListError != nil {
+                    return "PadLink couldn’t reach the Mac’s USB service. Reconnect your controller and try again."
+                }
+                return "Plug in a Steam Controller, receiver or Puck. In the menu bar, open Virtual Machine Accessories and assign it to PadLink."
             }
-        case .stopping:
-            "Stopping…"
-        }
-    }
-
-    private var statusDetail: String {
-        switch model.phase {
-        case .idle(let note):
-            note
-        case .starting:
-            "Opening the listener for the in-app AccessoryAccess backend."
-        case .listening:
-            if let peer = model.attachedPeer {
-                "\(peer) attached the controller. Keep the Windows app open; Stop Sharing releases it back to this Mac."
-            } else {
-                "Waiting for a Windows PC to import. The controller is opened and claimed on the first import; startup is not proof that Windows attached or that Steam recognized it."
+            if model.addresses.isEmpty { return "Connect this Mac to Wi-Fi, Ethernet or Tailscale, then check again." }
+            if case .failed = model.phase { return "Check your controller and network, then try again. Open the error details for more information." }
+            if connections.primary.isEmpty && model.selectedAddress == nil {
+                return "No local network or Tailscale connection found. Connect to a network, then refresh in Connection details."
             }
-        case .stopping:
-            "Closing the listener and releasing the controller."
-        case .failed(let message):
-            message
+            if model.selectedController == nil { return "Choose the controller you want to use on your Windows PC." }
+            guard let address = model.selectedAddress else {
+                return "Use Local network if both devices are on the same network, or Tailscale if they’re apart."
+            }
+            if address.scope == .loopback { return "This Mac only. Your Windows PC won’t be able to connect." }
+            return "Ready to share. Start here, then open PadLink on your Windows PC."
         }
-    }
-
-    private var startHint: String {
-        if model.selectedController == nil && model.selectedAddress == nil {
-            return "Select a controller and a listen address to start."
-        }
-        if model.selectedController == nil {
-            return "Select a controller to start."
-        }
-        if model.selectedAddress == nil {
-            return "Select a listen address to start."
-        }
-        return ""
     }
 }
 
-private struct PadLinkChoiceRow: View {
-    let isSelected: Bool
-    let title: String
-    let subtitle: String
-    let isEnabled: Bool
-    let action: () -> Void
+private struct PadLinkDetails: View {
+    @ObservedObject var model: PadLinkShareModel
+    let refresh: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            HStack(spacing: 10) {
-                Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
-                    .foregroundStyle(
-                        isSelected ? Color.accentColor : Color(nsColor: .secondaryLabelColor)
-                    )
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.body.weight(.medium))
-                        .foregroundStyle(Color.primary)
-                    Text(subtitle)
-                        .font(.caption)
-                        .foregroundStyle(Color(nsColor: .secondaryLabelColor))
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Connection details").font(.headline)
+                Spacer()
+                if model.canChangeSelection && !model.controllers.isEmpty {
+                    Button("Refresh", action: refresh).disabled(!model.canRefreshDevices)
                 }
-                Spacer(minLength: 0)
             }
-            .padding(.vertical, 7)
-            .padding(.horizontal, 10)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                isSelected ? Color.accentColor.opacity(0.12) : Color.clear,
-                in: RoundedRectangle(cornerRadius: 8, style: .continuous)
-            )
-            .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-            .environment(\.isEnabled, true)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 8) {
+                    if let controller = model.selectedController {
+                        Text("\(controller.displayName) · \(controller.busID) · \(controller.usbID)")
+                    }
+                    if let address = model.selectedAddress {
+                        Text("\(address.address) · \(address.detail)")
+                    }
+                    if case .listening(let endpoint) = model.phase { Text("Listening on \(endpoint)") }
+                    if let peer = model.attachedPeer { Text("Connected PC: \(peer)") }
+                    if case .failed(let message) = model.phase { Text(message) }
+                    if case .idle(let note) = model.phase, let note { Text(note) }
+                    if let message = model.controllerListError ?? model.permissionMessage ?? (model.controllers.isEmpty ? model.controllerGuidance : nil) {
+                        Text(message)
+                    }
+                    Divider()
+                    Text("Diagnostics").font(.headline)
+                    Text(model.backendDescription).foregroundStyle(.secondary)
+                    Link("Controller render adapted from Valve’s CAD © 2026 Valve Corporation",
+                         destination: URL(string: "https://gitlab.steamos.cloud/SteamHardware/SteamController")!)
+                    Link("Artwork license: CC BY-NC-SA 4.0",
+                         destination: URL(string: "https://creativecommons.org/licenses/by-nc-sa/4.0/")!)
+                    ForEach(model.diagnostics.reversed()) { line in
+                        Text(line.text)
+                            .font(.caption.monospaced())
+                            .foregroundStyle(line.source == .standardError ? Color.orange : Color.primary)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .textSelection(.enabled)
+            }
+            .frame(height: 220)
         }
-        .buttonStyle(.plain)
-        .disabled(!isEnabled)
-        .opacity(isEnabled ? 1 : 0.65)
-        .accessibilityLabel("\(title), \(subtitle)")
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-}
-
-private struct PadLinkCardModifier: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                Color(nsColor: .controlBackgroundColor),
-                in: RoundedRectangle(cornerRadius: 12, style: .continuous)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(Color(nsColor: .separatorColor).opacity(0.55), lineWidth: 1)
-            )
-    }
-}
-
-private extension View {
-    func padLinkCard() -> some View {
-        modifier(PadLinkCardModifier())
+        .padding(18)
+        .frame(width: 350)
     }
 }

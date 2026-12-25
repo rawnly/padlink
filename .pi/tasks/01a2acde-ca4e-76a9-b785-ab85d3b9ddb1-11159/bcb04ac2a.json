@@ -1,0 +1,28 @@
+{
+  "id": "bcb04ac2a",
+  "name": "Capture settled preview windows",
+  "command": "for mode in ready empty initial waiting connected; swift /tmp/padlink-shot.swift /tmp/PadLinkFixtures /tmp/padlink-$mode.png $mode; end; ls /tmp/padlink-ready.png",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a2acde-ca4e-76a9-b785-ab85d3b9ddb1-11159/bcb04ac2a.output",
+  "cwd": "/Users/federicovitale/Developer/projects/padlink",
+  "startTime": 1798198208275,
+  "endTime": 1798198220657,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 21176,
+  "bytesWritten": 348,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 45,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/opt/homebrew/bin/fish",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "user-non-posix"
+  }
+}
