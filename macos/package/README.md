@@ -1,23 +1,65 @@
 # PadLink macOS packaging workflow
 
-**Status: local verification plus profile-based AccessoryAccess signing mode —
-not a notarized or hardware-verified release.**
+**Status:** Apple accepted the Developer ID build of PadLink 0.2.0 (2).
+The app extracted from the ZIP passed signature, stapled ticket and Gatekeeper checks.
+These checks do not test physical controller sharing.
 
-This lane has two bundle modes:
+## Xcode and mise
+
+Run these commands from the repository root on macOS 27 with Xcode 27 and mise.
+The [Xcode project](../PadLink.xcodeproj) links the local Swift package for the USB engine.
+Use the shared **PadLink** scheme. Xcode signs Debug and Release automatically with the USB entitlements.
+Set `DEVELOPMENT_TEAM = YOUR_TEAM_ID` in `macos/Signing.local.xcconfig` for Xcode.
+This ignored file survives project regeneration. For a preview without a team or USB access, use `mise run run`.
+
+| Command | Result |
+| --- | --- |
+| `mise run xcode` | Open the project. |
+| `mise run build` / `mise run run` | Build or open the Debug preview. |
+| `mise run test` | Run XCTest and the local package and notarization tests. No Apple submission. |
+| `mise run benchmark` | Measure 30 Release preview launches. This measures window visibility, not USB readiness. |
+| `mise run build:dev` / `mise run dev` | Sign or sign and open `Build/dev/PadLink.app` with USB access. |
+| `mise run release:sign` | Sign `Build/release/PadLink.app` with Developer ID and a secure timestamp. |
+| `mise run release:notarize` | Submit that signed app to Apple, staple the ticket and create the ZIP. |
+| `mise run release:verify` | Check the signature, ticket and Gatekeeper assessment. This can contact Apple but does not submit. |
+| `mise run release:build` | Sign and notarize without running tests. |
+| `mise run release` | Run all tests, then sign and notarize. This does not publish the ZIP. |
+
+The project is checked in. After adding files or editing [project.yml](../project.yml), run
+`mise run xcode:generate` with XcodeGen installed. Commit the regenerated project and shared scheme.
+
+### Configure signing
+
+1. Copy [mise.local.toml.example](../../mise.local.toml.example) to `mise.local.toml` in the repository root.
+   Git ignores the local file. Remove entries you do not use.
+2. Run `security find-identity -v -p codesigning`. Set the exact identity names and absolute provisioning profile paths.
+   Both profiles must grant **Claim USB Accessory**. Development can use a separate bundle ID.
+   Distribution requires a Developer ID Application certificate and Developer ID profile for `com.padlink.macos`.
+3. Set `PADLINK_NOTARY_PROFILE` to an existing notarytool Keychain profile name.
+   To create one, run `mise run release:credentials` and follow Apple's prompts. Do not put passwords in TOML.
+4. Run `mise run release` only when ready to submit the app to Apple.
+   Distribute `Build/release/PadLink.zip` only after a successful run. Failed runs can leave an older ZIP in place.
+
+The controller render uses Valve's [noncommercial license](../app/Sources/PadLinkApp/Resources/SteamController-LICENSE.txt).
+Get permission or replace the artwork before commercial distribution.
+
+## Standalone packaging script
+
+`build.sh` has two bundle modes:
 
 - **Default local mode** packages the UI executable product `PadLinkApp` (from
   `macos/app`'s SwiftPM package) and the Share CLI `padlink-share` (from
   `macos/share`'s Makefile) into one `.app` bundle, bundles libusb under
   `Contents/Frameworks`, and signs ad-hoc (or leaves unsigned for inspection).
-- **Accessory mode** (`--accessory`) packages only the SwiftPM `PadLinkApp`
+- **Accessory mode** (`--accessory`) packages only the Xcode or SwiftPM `PadLinkApp`
   product with `Info.plist`, an embedded provisioning profile and the
   AccessoryAccess signing entitlements. It signs the app with hardened runtime
   for the supplied identity (or leaves it unsigned for inspection with
   `--no-sign`). It has no `padlink-share`, no libusb and no
   `Contents/Frameworks`.
 
-Neither mode notarizes, staples, uploads, installs or elevates. No Developer ID
-release has been notarized or hardware-verified in this lane.
+Neither mode of `build.sh` notarizes, staples, uploads, installs or elevates.
+The separate `release:notarize` task handles the Apple submission and stapling.
 
 ## Inputs and contract
 
@@ -196,8 +238,7 @@ Accessory mode contract:
 
 These are the operator steps for a future release; **the signing identity,
 profile and notary credentials are user-supplied and not stored in this
-repository.** The script does not notarize or upload, and no real identity or
-profile was used by this lane.
+repository.** The standalone build script does not notarize or upload.
 
 1. **Enable Claim USB Accessory for the explicit App ID
    `com.padlink.macos`.**
@@ -382,9 +423,7 @@ pkg-config libusb-1.0 1.0.30
   `PadLinkApp` + `Info.plist`, embedded profile when supplied, no
   `padlink-share`/libusb/Frameworks), system-only dependencies, bundle-id
   override, entitlements file contract, and CMS profile validation/rejection
-  cases. No real signing identity, provisioning profile or notarization was
-  used, so the real Apple-issued Developer ID/Development profile path and
-  AMFI launch authorization are not verified in this lane.
+  cases. Automated tests use fixtures. They do not submit builds to Apple.
 
 ## Privilege and hardware gate (default local CLI bundle)
 
@@ -396,16 +435,14 @@ distributable release** for physical Share.
 
 Accessory mode is the native app path: it uses App Sandbox +
 AccessoryAccess (`com.apple.developer.accessory-access.usb`) and a matching
-provisioning profile instead of libusb/sudo. Its `macos/app` backend and
-signing contract are implemented, but the signed AccessoryAccess app has not
-been built with a real profile or hardware-tested in this packaging lane.
+provisioning profile instead of libusb/sudo. Both Apple Development and
+Developer ID builds launched with the USB entitlement.
 
 - No privileged helper/SMJobBless/authorization flow is bundled (elevation is
   explicitly deferred; the accessory app uses AccessoryAccess instead).
 - Physical USB claim, Windows attach and Steam recognition were not verified in
   this packaging lane; `--mock`/loopback tests are not hardware proof.
-- Connect is not included; the separate spike is blocked on Apple's
+- Connect is not included; USB import requires Apple's
   `com.apple.developer.usb.host-controller-interface` entitlement (intentionally
   absent from `PadLink.entitlements`).
-- No notarization, stapling, Developer ID signature with the user's identity, or
-  real installation has been performed or claimed.
+- The release workflow creates a local ZIP. It does not publish or install the app.

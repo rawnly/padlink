@@ -1,0 +1,9 @@
+# Copy to mise.local.toml. Keep certificates and passwords in Keychain.
+[env]
+PADLINK_DEV_SIGN_IDENTITY = "Apple Development: Your Name (TEAMID)"
+PADLINK_DEV_PROFILE = "/absolute/path/to/Development.provisionprofile"
+PADLINK_DEV_BUNDLE_ID = "com.padlink.macos"
+
+PADLINK_SIGN_IDENTITY = "Developer ID Application: Your Name (TEAMID)"
+PADLINK_PROFILE = "/absolute/path/to/DeveloperID.provisionprofile"
+PADLINK_NOTARY_PROFILE = "padlink-notary"

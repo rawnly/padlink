@@ -1,0 +1,2 @@
+// Keep the team local. Xcode and mise previews do not share signing settings.
+#include? "../Signing.local.xcconfig"

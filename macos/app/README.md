@@ -3,8 +3,7 @@
 **Status: working Share app on macOS 27.0 with an Apple Development profile. On an
 Apple Silicon Mac it opened the physical Steam Controller Puck (`28de:1304`) through
 AccessoryAccess, Windows PadLink attached it over Tailscale, and Steam accepted it.
-A Developer ID signed/notarized release and the wired/receiver models are still to be
-verified.**
+The Developer ID build passed notarization and Gatekeeper. Hardware testing of this release is still pending.**
 
 This directory holds the macOS Share app's SwiftUI UI and its in-process USB/IP engine.
 It has no Connect mode, no web UI, no root/sudo helper, no AppleScript elevation fallback
@@ -136,7 +135,7 @@ CLI/signal behavior and tests are unchanged.
   profile and the physical Puck: AccessoryAccess opened the device (7 interfaces,
   13 pipes), Windows PadLink attached over Tailscale (`100.96.47.118`), and Steam
   accepted the controller. Not yet verified: wired `28de:1102` and receiver `28de:1142`
-  models, a Developer ID + notarized build, macOS versions other than 27.0, and input
+  models, USB sharing with the notarized build, macOS versions other than 27.0, and input
   latency/haptics under long play.
 - Busid is derived from the USB serial number (`0-<vid><pid>-<serial-tail>`), so Windows
   reattaches across Mac app restarts. When the serial lookup fails the busid falls back to

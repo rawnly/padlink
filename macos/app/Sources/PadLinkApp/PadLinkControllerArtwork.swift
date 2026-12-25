@@ -2,7 +2,11 @@ import SwiftUI
 
 struct PadLinkControllerArtwork: View {
     private static let controller: NSImage? = {
+        #if SWIFT_PACKAGE
         let resources: Bundle = Bundle.main.bundleURL.pathExtension == "app" ? .main : .module
+        #else
+        let resources = Bundle.main
+        #endif
         return resources.url(forResource: "SteamController", withExtension: "png").flatMap(NSImage.init(contentsOf:))
     }()
 

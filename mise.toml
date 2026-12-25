@@ -1,0 +1,75 @@
+[tasks.xcode]
+description = "Open the native PadLink project"
+run = "open macos/PadLink.xcodeproj"
+
+[tasks."xcode:generate"]
+description = "Regenerate the checked-in Xcode project with XcodeGen"
+run = "xcodegen generate --spec macos/project.yml"
+
+[tasks.build]
+description = "Build a Debug preview without USB access"
+run = "bash macos/package/xcode.sh build"
+
+[tasks.run]
+description = "Open the Debug preview without USB access"
+depends = ["build"]
+run = "open Build/Xcode/Build/Products/Debug/PadLink.app"
+
+[tasks."build:dev"]
+description = "Sign PadLink for local USB access with Apple Development"
+run = "bash macos/package/xcode.sh dev"
+
+[tasks.dev]
+description = "Build and open the development-signed USB app"
+depends = ["build:dev"]
+run = "open Build/dev/PadLink.app"
+
+[tasks.test]
+description = "Run the Xcode and distribution tests"
+depends = ["test:app", "test:package"]
+
+[tasks."test:app"]
+description = "Run the hosted XCTest suite without USB access"
+run = "bash macos/package/xcode.sh test"
+
+[tasks."test:package"]
+description = "Check packaging and notarization with local fixtures"
+run = "python3 -B -m unittest discover -s macos/package/tests -v"
+
+[tasks.benchmark]
+description = "Measure 30 Release preview launches without USB access"
+run = '''
+set -e
+bash macos/package/xcode.sh preview
+swift macos/app/benchmark-launch.swift Build/Xcode/Build/Products/Release/PadLink.app/Contents/MacOS/PadLinkApp
+'''
+
+[tasks."release:credentials"]
+description = "Interactively store Apple notarization credentials in Keychain"
+run = 'xcrun notarytool store-credentials "${PADLINK_NOTARY_PROFILE:?Set PADLINK_NOTARY_PROFILE in mise.local.toml}"'
+
+[tasks."release:sign"]
+description = "Build and sign Build/release/PadLink.app with Developer ID"
+run = "bash macos/package/xcode.sh release"
+
+[tasks."release:notarize"]
+description = "Submit the signed app to Apple, staple it and create PadLink.zip"
+run = "bash macos/package/notarize.sh submit"
+
+[tasks."release:verify"]
+description = "Check the signed app, stapled ticket and Gatekeeper assessment"
+run = "bash macos/package/notarize.sh verify"
+
+[tasks."release:build"]
+description = "Sign, notarize and package a distribution ZIP (no publishing)"
+run = '''
+set -e
+: "${PADLINK_NOTARY_PROFILE:?Set PADLINK_NOTARY_PROFILE to your notarytool Keychain profile}"
+bash macos/package/xcode.sh release
+bash macos/package/notarize.sh submit
+'''
+
+[tasks.release]
+description = "Run tests, then build a notarized PadLink release"
+depends = ["test"]
+run = [{ task = "release:build" }]

@@ -5,7 +5,8 @@ let package = Package(
     name: "PadLinkApp",
     platforms: [.macOS("27.0")],
     products: [
-        .executable(name: "PadLinkApp", targets: ["PadLinkApp"])
+        .executable(name: "PadLinkApp", targets: ["PadLinkApp"]),
+        .library(name: "PadLinkShareEngine", targets: ["PadLinkShareAccessory", "PadLinkShareCore"])
     ],
     targets: [
         .target(

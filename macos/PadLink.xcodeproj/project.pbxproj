@@ -1,0 +1,587 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09FFDA1B0D06F2BB035D0001 /* PadLinkAccessoryBusidTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA9862ED26FBA71235DED879 /* PadLinkAccessoryBusidTests.swift */; };
+		13E2DFADF41C29FA06C95DB1 /* PadLinkControllerListTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 146E68F39EF725BEACB4B117 /* PadLinkControllerListTests.swift */; };
+		37420138BF21DD678E40DCD4 /* PadLinkShareEngine in Frameworks */ = {isa = PBXBuildFile; productRef = BC1A0ED876F95E69C2FB10F8 /* PadLinkShareEngine */; };
+		4A0856A5C5D5C429E38E6942 /* PadLinkShareEngine in Frameworks */ = {isa = PBXBuildFile; productRef = AB35FB2BC923FD837E25A505 /* PadLinkShareEngine */; };
+		570CDD64377B29931D4BDDA6 /* PadLinkControllerArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50C6DD4DC343CACD82961694 /* PadLinkControllerArtwork.swift */; };
+		5C7C1E63B0F9D0CFD2FEB308 /* PadLinkAccessoryBackendTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A94FBAA00F553D1A2EC3AEC /* PadLinkAccessoryBackendTests.swift */; };
+		6433DAB5F3BB2EBDCC48CD33 /* PadLinkShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4508FD3EA09B17A110C171C6 /* PadLinkShareView.swift */; };
+		72959A8B403E3514A51F8D21 /* PadLinkShareModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487ACD3BAAB61BE51C8B58D1 /* PadLinkShareModel.swift */; };
+		737B99E059FC950508BF07B5 /* PadLinkShareProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDF8260B077C1B24F35A4132 /* PadLinkShareProcess.swift */; };
+		7754CAFB74F71FBB5B9058DB /* PadLinkShareProcessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1571FEA41F8628CEAC13C804 /* PadLinkShareProcessTests.swift */; };
+		83D7D6236968CFFD53A114CF /* SteamController.png in Resources */ = {isa = PBXBuildFile; fileRef = A0FB9271785A7AD5A7D6F13B /* SteamController.png */; };
+		8A2D9A2B3BD915D3607ED534 /* SteamController-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0FCCC09D4CEBA8076082FCE6 /* SteamController-LICENSE.txt */; };
+		8D086C97B4F2C725B9849768 /* PadLinkController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF96E87D98B1628F0F6E01AA /* PadLinkController.swift */; };
+		9285AD94306BFB6D6F8AFE6D /* PadLinkShareDiagnosticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 518E7F9A6277047C2F5366F1 /* PadLinkShareDiagnosticsTests.swift */; };
+		A4902AA0575167BE21D343AD /* PadLinkShareModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF7FBF6BEC79DEDD73B78873 /* PadLinkShareModelTests.swift */; };
+		A6C1185CF9471C0E0AC3B608 /* PadLinkConnectionOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53972F674DD007F1C4A3BEB3 /* PadLinkConnectionOptionsTests.swift */; };
+		A8EFC417B30E5A1D31013F09 /* PadLinkShareDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC28AB2180A525025C2FF741 /* PadLinkShareDiagnostics.swift */; };
+		C06E22C7D14C40C14F084739 /* PadLinkAccessoryBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8349F46608826F5E39EF50EA /* PadLinkAccessoryBackend.swift */; };
+		CA1B5E10FD110875D0F4310F /* PadLinkShareBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3C600C352ED3FEB8F4EF5D /* PadLinkShareBackend.swift */; };
+		CA1EC035EC6CC88F73612DE7 /* PadLinkTestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8C7E67C453D689671D13B04 /* PadLinkTestSupport.swift */; };
+		CF2B4BFE1EE41136F9A78848 /* PadLinkConnectionOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD1A64B4A407597BE42B78DA /* PadLinkConnectionOptions.swift */; };
+		D438371FAEF412BF133CF268 /* PadLinkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB9F626FF2644E2040EAF49 /* PadLinkApp.swift */; };
+		DA5475BD1D9A0298961B1DCA /* PadLinkLocalAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41A0CD1722B8CA4A1D5E2140 /* PadLinkLocalAddress.swift */; };
+		F726DBEE8B49D7D1069854F9 /* PadLinkLocalAddressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3B60798DA99B1DC1AA0C7E0 /* PadLinkLocalAddressTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		372943D0D378BCADBE87834A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E1632782E547ABF1D2A3D97D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 738BBAA2E18D6785644486D1;
+			remoteInfo = PadLink;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0FCCC09D4CEBA8076082FCE6 /* SteamController-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SteamController-LICENSE.txt"; sourceTree = "<group>"; };
+		146E68F39EF725BEACB4B117 /* PadLinkControllerListTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkControllerListTests.swift; sourceTree = "<group>"; };
+		1571FEA41F8628CEAC13C804 /* PadLinkShareProcessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkShareProcessTests.swift; sourceTree = "<group>"; };
+		2A94FBAA00F553D1A2EC3AEC /* PadLinkAccessoryBackendTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkAccessoryBackendTests.swift; sourceTree = "<group>"; };
+		41A0CD1722B8CA4A1D5E2140 /* PadLinkLocalAddress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkLocalAddress.swift; sourceTree = "<group>"; };
+		4508FD3EA09B17A110C171C6 /* PadLinkShareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkShareView.swift; sourceTree = "<group>"; };
+		487ACD3BAAB61BE51C8B58D1 /* PadLinkShareModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkShareModel.swift; sourceTree = "<group>"; };
+		50C6DD4DC343CACD82961694 /* PadLinkControllerArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkControllerArtwork.swift; sourceTree = "<group>"; };
+		518E7F9A6277047C2F5366F1 /* PadLinkShareDiagnosticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkShareDiagnosticsTests.swift; sourceTree = "<group>"; };
+		53972F674DD007F1C4A3BEB3 /* PadLinkConnectionOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkConnectionOptionsTests.swift; sourceTree = "<group>"; };
+		740812D6FD79A55754B7B823 /* PadLink.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PadLink.entitlements; sourceTree = "<group>"; };
+		7C3C600C352ED3FEB8F4EF5D /* PadLinkShareBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkShareBackend.swift; sourceTree = "<group>"; };
+		8349F46608826F5E39EF50EA /* PadLinkAccessoryBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkAccessoryBackend.swift; sourceTree = "<group>"; };
+		8BB9F626FF2644E2040EAF49 /* PadLinkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkApp.swift; sourceTree = "<group>"; };
+		A0FB9271785A7AD5A7D6F13B /* SteamController.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SteamController.png; sourceTree = "<group>"; };
+		A60B351E6B714A32CF4019E4 /* PadLinkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PadLinkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		ABB0A803E6D61AAB33E343C3 /* app */ = {isa = PBXFileReference; lastKnownFileType = folder; name = app; path = app; sourceTree = SOURCE_ROOT; };
+		B0D1A8D89652CDDEF49F9E5F /* PadLink.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PadLink.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC28AB2180A525025C2FF741 /* PadLinkShareDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkShareDiagnostics.swift; sourceTree = "<group>"; };
+		BD1A64B4A407597BE42B78DA /* PadLinkConnectionOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkConnectionOptions.swift; sourceTree = "<group>"; };
+		BF7FBF6BEC79DEDD73B78873 /* PadLinkShareModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkShareModelTests.swift; sourceTree = "<group>"; };
+		D3B60798DA99B1DC1AA0C7E0 /* PadLinkLocalAddressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkLocalAddressTests.swift; sourceTree = "<group>"; };
+		DDF8260B077C1B24F35A4132 /* PadLinkShareProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkShareProcess.swift; sourceTree = "<group>"; };
+		E35F6D07DB6B1BD51573A63E /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		EA9862ED26FBA71235DED879 /* PadLinkAccessoryBusidTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkAccessoryBusidTests.swift; sourceTree = "<group>"; };
+		EF96E87D98B1628F0F6E01AA /* PadLinkController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkController.swift; sourceTree = "<group>"; };
+		F8C7E67C453D689671D13B04 /* PadLinkTestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadLinkTestSupport.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0BC0C0314A2EE2518D3FF3D4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				37420138BF21DD678E40DCD4 /* PadLinkShareEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E7CE8EAAD15A1919B456488 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A0856A5C5D5C429E38E6942 /* PadLinkShareEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3AF990533A26F845DA4E1D49 /* package */ = {
+			isa = PBXGroup;
+			children = (
+				740812D6FD79A55754B7B823 /* PadLink.entitlements */,
+				E35F6D07DB6B1BD51573A63E /* Signing.xcconfig */,
+			);
+			path = package;
+			sourceTree = "<group>";
+		};
+		3EC8D33CB4A9DF570670E2B3 /* PadLinkApp */ = {
+			isa = PBXGroup;
+			children = (
+				8349F46608826F5E39EF50EA /* PadLinkAccessoryBackend.swift */,
+				8BB9F626FF2644E2040EAF49 /* PadLinkApp.swift */,
+				BD1A64B4A407597BE42B78DA /* PadLinkConnectionOptions.swift */,
+				EF96E87D98B1628F0F6E01AA /* PadLinkController.swift */,
+				50C6DD4DC343CACD82961694 /* PadLinkControllerArtwork.swift */,
+				41A0CD1722B8CA4A1D5E2140 /* PadLinkLocalAddress.swift */,
+				7C3C600C352ED3FEB8F4EF5D /* PadLinkShareBackend.swift */,
+				BC28AB2180A525025C2FF741 /* PadLinkShareDiagnostics.swift */,
+				487ACD3BAAB61BE51C8B58D1 /* PadLinkShareModel.swift */,
+				DDF8260B077C1B24F35A4132 /* PadLinkShareProcess.swift */,
+				4508FD3EA09B17A110C171C6 /* PadLinkShareView.swift */,
+				9FD8E37E8B5D33A0F04C1E0B /* Resources */,
+			);
+			path = PadLinkApp;
+			sourceTree = "<group>";
+		};
+		443817068396C00177D5243D = {
+			isa = PBXGroup;
+			children = (
+				E1437B507AC8921F7285B162 /* app */,
+				3AF990533A26F845DA4E1D49 /* package */,
+				9180C0DC71ABC0E3BBD75666 /* Packages */,
+				B9BECA51B8BF64178432590E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4468EA0ABC11A81FD50573D7 /* PadLinkAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				2A94FBAA00F553D1A2EC3AEC /* PadLinkAccessoryBackendTests.swift */,
+				EA9862ED26FBA71235DED879 /* PadLinkAccessoryBusidTests.swift */,
+				53972F674DD007F1C4A3BEB3 /* PadLinkConnectionOptionsTests.swift */,
+				146E68F39EF725BEACB4B117 /* PadLinkControllerListTests.swift */,
+				D3B60798DA99B1DC1AA0C7E0 /* PadLinkLocalAddressTests.swift */,
+				518E7F9A6277047C2F5366F1 /* PadLinkShareDiagnosticsTests.swift */,
+				BF7FBF6BEC79DEDD73B78873 /* PadLinkShareModelTests.swift */,
+				1571FEA41F8628CEAC13C804 /* PadLinkShareProcessTests.swift */,
+				F8C7E67C453D689671D13B04 /* PadLinkTestSupport.swift */,
+			);
+			path = PadLinkAppTests;
+			sourceTree = "<group>";
+		};
+		5AE2692173FC0EA3133CC709 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				4468EA0ABC11A81FD50573D7 /* PadLinkAppTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		717530A631A81F4CC29AD6FF /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				3EC8D33CB4A9DF570670E2B3 /* PadLinkApp */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		9180C0DC71ABC0E3BBD75666 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				ABB0A803E6D61AAB33E343C3 /* app */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		9FD8E37E8B5D33A0F04C1E0B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0FCCC09D4CEBA8076082FCE6 /* SteamController-LICENSE.txt */,
+				A0FB9271785A7AD5A7D6F13B /* SteamController.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B9BECA51B8BF64178432590E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B0D1A8D89652CDDEF49F9E5F /* PadLink.app */,
+				A60B351E6B714A32CF4019E4 /* PadLinkTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E1437B507AC8921F7285B162 /* app */ = {
+			isa = PBXGroup;
+			children = (
+				717530A631A81F4CC29AD6FF /* Sources */,
+				5AE2692173FC0EA3133CC709 /* Tests */,
+			);
+			path = app;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		48BA4B4844F8D7DA387ACE3D /* PadLinkTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 503FEF9C3CAD0750A4A1E5C2 /* Build configuration list for PBXNativeTarget "PadLinkTests" */;
+			buildPhases = (
+				41E26ECD30F7479468DA2C70 /* Sources */,
+				0BC0C0314A2EE2518D3FF3D4 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4C856D717F8BD1004E87BFDA /* PBXTargetDependency */,
+			);
+			name = PadLinkTests;
+			packageProductDependencies = (
+				BC1A0ED876F95E69C2FB10F8 /* PadLinkShareEngine */,
+			);
+			productName = PadLinkTests;
+			productReference = A60B351E6B714A32CF4019E4 /* PadLinkTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		738BBAA2E18D6785644486D1 /* PadLink */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E838AE0DCD4DA5EF27168614 /* Build configuration list for PBXNativeTarget "PadLink" */;
+			buildPhases = (
+				C234027F5A10F4341EB57AD5 /* Sources */,
+				48F316A652DDC348997A8BB5 /* Resources */,
+				4E7CE8EAAD15A1919B456488 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PadLink;
+			packageProductDependencies = (
+				AB35FB2BC923FD837E25A505 /* PadLinkShareEngine */,
+			);
+			productName = PadLink;
+			productReference = B0D1A8D89652CDDEF49F9E5F /* PadLink.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E1632782E547ABF1D2A3D97D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					738BBAA2E18D6785644486D1 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = DD51D5069422138255371CEB /* Build configuration list for PBXProject "PadLink" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 443817068396C00177D5243D;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4644589CAF17AFF7B6E11D0B /* XCLocalSwiftPackageReference "app" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B9BECA51B8BF64178432590E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				738BBAA2E18D6785644486D1 /* PadLink */,
+				48BA4B4844F8D7DA387ACE3D /* PadLinkTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		48F316A652DDC348997A8BB5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A2D9A2B3BD915D3607ED534 /* SteamController-LICENSE.txt in Resources */,
+				83D7D6236968CFFD53A114CF /* SteamController.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		41E26ECD30F7479468DA2C70 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C7C1E63B0F9D0CFD2FEB308 /* PadLinkAccessoryBackendTests.swift in Sources */,
+				09FFDA1B0D06F2BB035D0001 /* PadLinkAccessoryBusidTests.swift in Sources */,
+				A6C1185CF9471C0E0AC3B608 /* PadLinkConnectionOptionsTests.swift in Sources */,
+				13E2DFADF41C29FA06C95DB1 /* PadLinkControllerListTests.swift in Sources */,
+				F726DBEE8B49D7D1069854F9 /* PadLinkLocalAddressTests.swift in Sources */,
+				9285AD94306BFB6D6F8AFE6D /* PadLinkShareDiagnosticsTests.swift in Sources */,
+				A4902AA0575167BE21D343AD /* PadLinkShareModelTests.swift in Sources */,
+				7754CAFB74F71FBB5B9058DB /* PadLinkShareProcessTests.swift in Sources */,
+				CA1EC035EC6CC88F73612DE7 /* PadLinkTestSupport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C234027F5A10F4341EB57AD5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C06E22C7D14C40C14F084739 /* PadLinkAccessoryBackend.swift in Sources */,
+				D438371FAEF412BF133CF268 /* PadLinkApp.swift in Sources */,
+				CF2B4BFE1EE41136F9A78848 /* PadLinkConnectionOptions.swift in Sources */,
+				8D086C97B4F2C725B9849768 /* PadLinkController.swift in Sources */,
+				570CDD64377B29931D4BDDA6 /* PadLinkControllerArtwork.swift in Sources */,
+				DA5475BD1D9A0298961B1DCA /* PadLinkLocalAddress.swift in Sources */,
+				CA1B5E10FD110875D0F4310F /* PadLinkShareBackend.swift in Sources */,
+				A8EFC417B30E5A1D31013F09 /* PadLinkShareDiagnostics.swift in Sources */,
+				72959A8B403E3514A51F8D21 /* PadLinkShareModel.swift in Sources */,
+				737B99E059FC950508BF07B5 /* PadLinkShareProcess.swift in Sources */,
+				6433DAB5F3BB2EBDCC48CD33 /* PadLinkShareView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4C856D717F8BD1004E87BFDA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 738BBAA2E18D6785644486D1 /* PadLink */;
+			targetProxy = 372943D0D378BCADBE87834A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1CCAFE07EF115D47A8F290A6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		572B183B4794F067F1C9EBBC /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E35F6D07DB6B1BD51573A63E /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = package/PadLink.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				EXECUTABLE_NAME = PadLinkApp;
+				INFOPLIST_FILE = package/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.padlink.macos;
+				PRODUCT_MODULE_NAME = PadLinkApp;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		6C804362E13B4BE1701DA256 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E35F6D07DB6B1BD51573A63E /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = package/PadLink.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				EXECUTABLE_NAME = PadLinkApp;
+				INFOPLIST_FILE = package/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.padlink.macos;
+				PRODUCT_MODULE_NAME = PadLinkApp;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		9275D2784E65C32E5E2B46C0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.padlink.macos.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PadLink.app/Contents/MacOS/PadLinkApp";
+			};
+			name = Release;
+		};
+		AAAD5FECC70C867FCFF18E4A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.padlink.macos.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PadLink.app/Contents/MacOS/PadLinkApp";
+			};
+			name = Debug;
+		};
+		B2272541DCD2A595554BC978 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		503FEF9C3CAD0750A4A1E5C2 /* Build configuration list for PBXNativeTarget "PadLinkTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AAAD5FECC70C867FCFF18E4A /* Debug */,
+				9275D2784E65C32E5E2B46C0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DD51D5069422138255371CEB /* Build configuration list for PBXProject "PadLink" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1CCAFE07EF115D47A8F290A6 /* Debug */,
+				B2272541DCD2A595554BC978 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E838AE0DCD4DA5EF27168614 /* Build configuration list for PBXNativeTarget "PadLink" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6C804362E13B4BE1701DA256 /* Debug */,
+				572B183B4794F067F1C9EBBC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		4644589CAF17AFF7B6E11D0B /* XCLocalSwiftPackageReference "app" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = app;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AB35FB2BC923FD837E25A505 /* PadLinkShareEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PadLinkShareEngine;
+		};
+		BC1A0ED876F95E69C2FB10F8 /* PadLinkShareEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PadLinkShareEngine;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E1632782E547ABF1D2A3D97D /* Project object */;
+}

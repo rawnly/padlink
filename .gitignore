@@ -22,3 +22,14 @@ keystore.properties
 *.jks
 *.keystore
 dist/
+
+# macOS build products and local signing configuration
+/Build/
+macos/app/.build/
+xcuserdata/
+*.xcuserstate
+*.provisionprofile
+*.p12
+*.p8
+mise*.local.toml
+macos/Signing.local.xcconfig

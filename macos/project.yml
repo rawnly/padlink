@@ -1,0 +1,54 @@
+name: PadLink
+options:
+  deploymentTarget:
+    macOS: "27.0"
+  createIntermediateGroups: true
+fileGroups: [package/Signing.xcconfig]
+packages:
+  Engine:
+    path: app
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "27.0"
+targets:
+  PadLink:
+    type: application
+    platform: macOS
+    sources:
+      - path: app/Sources/PadLinkApp
+      - path: package/PadLink.entitlements
+        buildPhase: none
+    dependencies:
+      - package: Engine
+        product: PadLinkShareEngine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.padlink.macos
+        PRODUCT_MODULE_NAME: PadLinkApp
+        EXECUTABLE_NAME: PadLinkApp
+        INFOPLIST_FILE: package/Info.plist
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: package/PadLink.entitlements
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+    configFiles:
+      Debug: package/Signing.xcconfig
+      Release: package/Signing.xcconfig
+    scheme:
+      testTargets:
+        - PadLinkTests
+  PadLinkTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [app/Tests/PadLinkAppTests]
+    dependencies:
+      - target: PadLink
+      - package: Engine
+        product: PadLinkShareEngine
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.padlink.macos.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PadLink.app/Contents/MacOS/PadLinkApp"
+        BUNDLE_LOADER: "$(TEST_HOST)"

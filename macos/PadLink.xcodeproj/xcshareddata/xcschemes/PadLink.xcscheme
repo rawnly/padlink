@@ -16,10 +16,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "C4A28EA9AA4B5301DB6A8E2B"
-               BuildableName = "PadLinkShareProbe.app"
-               BlueprintName = "PadLinkShareProbe"
-               ReferencedContainer = "container:PadLinkShareProbe.xcodeproj">
+               BlueprintIdentifier = "738BBAA2E18D6785644486D1"
+               BuildableName = "PadLink.app"
+               BlueprintName = "PadLink"
+               ReferencedContainer = "container:PadLink.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,14 +33,27 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "C4A28EA9AA4B5301DB6A8E2B"
-            BuildableName = "PadLinkShareProbe.app"
-            BlueprintName = "PadLinkShareProbe"
-            ReferencedContainer = "container:PadLinkShareProbe.xcodeproj">
+            BlueprintIdentifier = "738BBAA2E18D6785644486D1"
+            BuildableName = "PadLink.app"
+            BlueprintName = "PadLink"
+            ReferencedContainer = "container:PadLink.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "48BA4B4844F8D7DA387ACE3D"
+               BuildableName = "PadLinkTests.xctest"
+               BlueprintName = "PadLinkTests"
+               ReferencedContainer = "container:PadLink.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"
@@ -56,10 +69,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "C4A28EA9AA4B5301DB6A8E2B"
-            BuildableName = "PadLinkShareProbe.app"
-            BlueprintName = "PadLinkShareProbe"
-            ReferencedContainer = "container:PadLinkShareProbe.xcodeproj">
+            BlueprintIdentifier = "738BBAA2E18D6785644486D1"
+            BuildableName = "PadLink.app"
+            BlueprintName = "PadLink"
+            ReferencedContainer = "container:PadLink.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -75,10 +88,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "C4A28EA9AA4B5301DB6A8E2B"
-            BuildableName = "PadLinkShareProbe.app"
-            BlueprintName = "PadLinkShareProbe"
-            ReferencedContainer = "container:PadLinkShareProbe.xcodeproj">
+            BlueprintIdentifier = "738BBAA2E18D6785644486D1"
+            BuildableName = "PadLink.app"
+            BlueprintName = "PadLink"
+            ReferencedContainer = "container:PadLink.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
