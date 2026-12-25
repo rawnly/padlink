@@ -1,6 +1,0 @@
-/tmp/padlink-control.ZuroBC/ui-build/release/PadLinkApp First launch (not necessarily cold): 220.0 ms
-/tmp/padlink-compact/release/PadLinkApp First launch (not necessarily cold): 184.9 ms
-/tmp/padlink-control.ZuroBC/ui-build/release/PadLinkApp (ms): 307.5, 155.6, 198.6, 154.4, 228.1, 195.5, 155.0, 218.9, 233.5, 204.0, 176.0, 157.9, 175.9, 186.2, 150.9, 186.8, 183.1, 854.8, 1285.0, 249.0, 150.5, 179.6, 166.9, 157.2, 149.5, 173.2, 150.3, 147.8, 146.6, 159.0
-Median 176.0 ms, p95 854.8 ms
-/tmp/padlink-compact/release/PadLinkApp (ms): 199.6, 163.0, 166.8, 210.4, 212.2, 192.3, 180.0, 226.0, 209.1, 195.5, 209.1, 191.3, 151.5, 176.0, 155.0, 143.9, 165.1, 232.8, 174.8, 174.0, 145.9, 167.3, 144.9, 142.3, 142.4, 141.8, 141.1, 144.5, 141.8, 143.0
-Median 167.0 ms, p95 226.0 ms

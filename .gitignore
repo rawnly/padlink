@@ -4,6 +4,8 @@
 build/
 local.properties
 *.apk
+.pi
+.humanlayer
 
 # IDE
 .idea/
