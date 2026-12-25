@@ -1,0 +1,11 @@
+# Local packaging outputs (the default Build/PadLink.app is also ignored by the
+# repository root .gitignore's build/ rule on case-insensitive volumes).
+Build/
+build/
+.build/
+*.app
+*.dmg
+*.zip
+
+# Python bytecode
+__pycache__/

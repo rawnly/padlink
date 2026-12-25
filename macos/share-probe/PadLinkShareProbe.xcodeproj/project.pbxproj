@@ -1,0 +1,224 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A1B2C3D4E5F60718093A4B5 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A1B2C3D4E5F60718093A4B6 /* IOKit.framework */; };
+		0C88D2C2420B0F98BC5E529D /* IOUSBHost.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 93856553572F90D0380AF399 /* IOUSBHost.framework */; };
+		3916BD109340B267F690BA83 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 690C7755CCFB128362FD26D1 /* AppKit.framework */; };
+		C1F66E723F8A6D90833F2C1C /* PadLinkShareProbe.m in Sources */ = {isa = PBXBuildFile; fileRef = E36F30EE138F1A61343174C0 /* PadLinkShareProbe.m */; };
+		E6561165053B8B7FAB7B454F /* AccessoryAccess.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE444CADDAF4406CDC9DFB60 /* AccessoryAccess.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0A1B2C3D4E5F60718093A4B6 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		21338A4B60F8949925572ABF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		690C7755CCFB128362FD26D1 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		93856553572F90D0380AF399 /* IOUSBHost.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOUSBHost.framework; path = System/Library/Frameworks/IOUSBHost.framework; sourceTree = SDKROOT; };
+		A100C2CB3185CB42C0FA76C9 /* PadLinkShareProbe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PadLinkShareProbe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BF42A792B4B98A0B55B26FE8 /* PadLinkShareProbe.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PadLinkShareProbe.entitlements; sourceTree = "<group>"; };
+		E36F30EE138F1A61343174C0 /* PadLinkShareProbe.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PadLinkShareProbe.m; sourceTree = "<group>"; };
+		FE444CADDAF4406CDC9DFB60 /* AccessoryAccess.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AccessoryAccess.framework; path = System/Library/Frameworks/AccessoryAccess.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4BB1972749340BF7FC9B3FB6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3916BD109340B267F690BA83 /* AppKit.framework in Frameworks */,
+				E6561165053B8B7FAB7B454F /* AccessoryAccess.framework in Frameworks */,
+				0A1B2C3D4E5F60718093A4B5 /* IOKit.framework in Frameworks */,
+				0C88D2C2420B0F98BC5E529D /* IOUSBHost.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		47676389D2A9C924BA88CF0D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				FE444CADDAF4406CDC9DFB60 /* AccessoryAccess.framework */,
+				690C7755CCFB128362FD26D1 /* AppKit.framework */,
+				0A1B2C3D4E5F60718093A4B6 /* IOKit.framework */,
+				93856553572F90D0380AF399 /* IOUSBHost.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		746B26BCB806C6B705085A3D = {
+			isa = PBXGroup;
+			children = (
+				21338A4B60F8949925572ABF /* Info.plist */,
+				BF42A792B4B98A0B55B26FE8 /* PadLinkShareProbe.entitlements */,
+				A4B9A3E4A49BF8F300FA0801 /* src */,
+				47676389D2A9C924BA88CF0D /* Frameworks */,
+				C632E60AE3800864D77884AC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A4B9A3E4A49BF8F300FA0801 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				E36F30EE138F1A61343174C0 /* PadLinkShareProbe.m */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		C632E60AE3800864D77884AC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A100C2CB3185CB42C0FA76C9 /* PadLinkShareProbe.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C4A28EA9AA4B5301DB6A8E2B /* PadLinkShareProbe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EF09AB60FEEA4C97BF3F6551 /* Build configuration list for PBXNativeTarget "PadLinkShareProbe" */;
+			buildPhases = (
+				543DBD0C7E6A4F301C097B97 /* Sources */,
+				4BB1972749340BF7FC9B3FB6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PadLinkShareProbe;
+			packageProductDependencies = (
+			);
+			productName = PadLinkShareProbe;
+			productReference = A100C2CB3185CB42C0FA76C9 /* PadLinkShareProbe.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		61269AA2A91ACBB917947581 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					C4A28EA9AA4B5301DB6A8E2B = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C7EBFF6B3597F0D836CD3887 /* Build configuration list for PBXProject "PadLinkShareProbe" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 746B26BCB806C6B705085A3D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C632E60AE3800864D77884AC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C4A28EA9AA4B5301DB6A8E2B /* PadLinkShareProbe */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		543DBD0C7E6A4F301C097B97 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1F66E723F8A6D90833F2C1C /* PadLinkShareProbe.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		49DEC68ABFCE84D493366B84 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		79DFE26109F3FB9423B28331 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_ENTITLEMENTS = PadLinkShareProbe.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9FMWXUVHRW;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.padlink.macos.share-probe";
+				PRODUCT_NAME = PadLinkShareProbe;
+			};
+			name = Debug;
+		};
+		B3645A1D1CB394C284299B06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_ENTITLEMENTS = PadLinkShareProbe.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9FMWXUVHRW;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.padlink.macos.share-probe";
+				PRODUCT_NAME = PadLinkShareProbe;
+			};
+			name = Release;
+		};
+		F2C3D090477433BB4EF1D453 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C7EBFF6B3597F0D836CD3887 /* Build configuration list for PBXProject "PadLinkShareProbe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				49DEC68ABFCE84D493366B84 /* Debug */,
+				F2C3D090477433BB4EF1D453 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EF09AB60FEEA4C97BF3F6551 /* Build configuration list for PBXNativeTarget "PadLinkShareProbe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79DFE26109F3FB9423B28331 /* Debug */,
+				B3645A1D1CB394C284299B06 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 61269AA2A91ACBB917947581 /* Project object */;
+}

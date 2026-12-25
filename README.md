@@ -87,6 +87,13 @@ For safety, PadLink only accepts connections from LAN, Tailscale and IPv6-ULA ad
 
 Bandwidth is irrelevant: the controller sends well under 100 KB/s. The only factor is **ping** between the two places. Each input report costs about half a round trip, plus about 1 ms of overhead. So 10 ms ping ≈ 5–6 ms of added input lag, and 40 ms ping ≈ 20 ms.
 
+## macOS (experimental)
+
+- [Share app](macos/app/README.md): native SwiftUI app that shares the selected Steam Controller over USB/IP through Apple's AccessoryAccess framework, with no root and no libusb. On macOS 27.0 an Apple Silicon Mac running it with an Apple Development profile attached the physical Steam Controller Puck (`28de:1304`) from Windows over Tailscale, and Steam recognized the controller. The app must be signed with the **Claim USB Accessory** capability (`com.apple.developer.accessory-access.usb`) and a matching provisioning profile; add the controller from the menu bar **Virtual Machine Accessories** menu.
+- [Share CLI](macos/share/README.md): the earlier `sudo`/libusb reference implementation, kept for testing and comparison.
+- [Package build](macos/package/README.md): unsigned or signed `.app` bundle build; a Developer ID release for `com.padlink.macos` is not yet signed or notarized.
+- [Connect feasibility probe](macos/spike/README.md): native USB import is blocked on the Apple USB host-controller entitlement. See [issue #3](https://github.com/rawnly/padlink/issues/3).
+
 ## Limitations
 
 - No isochronous transfers (audio/webcam devices). HID devices such as controllers, keyboards and mice are fine.
